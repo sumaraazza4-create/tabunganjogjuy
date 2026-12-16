@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Uang Kas 182 Hari</title>
-<meta name="claude:search" content="Pencatat uang kas harian 182 hari, Rp10.000 per hari untuk 6 orang. Ada total masuk, saldo bersih, sisa target, rekap per anggota, input bayar banyak hari, dan catatan pengeluaran. Data tersimpan otomatis. Mirip buku kas atau tabel iuran.">
+<title>Uang Kas 162 Hari</title>
+<meta name="claude:search" content="Pencatat uang kas harian 162 hari, Rp10.000 per hari untuk 6 orang. Ada total masuk, saldo bersih, sisa target, rekap per anggota, input bayar banyak hari, dan catatan pengeluaran. Data tersimpan otomatis. Mirip buku kas atau tabel iuran.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d23;--mute:#667085;--line:#e4e7ec;--acc:#0f9d58;--accbg:#e6f6ee;--warn:#d97706;--bad:#d92d20;--pri:#4f46e5;--pribg:#eef0ff;
@@ -59,27 +59,27 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 </head>
 <body>
 <main>
-<h1>Uang Kas 182 Hari</h1>
+<h1>Uang Kas 162 Hari</h1>
 <p class="sub">Rp10.000 per orang per hari. Data tersimpan otomatis. <span id="st"></span></p>
 
 <div class="top">
   <div class="card"><div class="lbl">Total masuk sementara</div><div class="big" id="total">Rp0</div><span class="badge" id="kali"></span> <span class="small">setoran lunas</span></div>
   <div class="card"><div class="lbl">Saldo bersih saat ini</div><div class="big c-acc" id="saldo">Rp0</div><div class="row small"><span>Pengeluaran:</span><b class="c-bad" id="keluarTop"></b></div></div>
-  <div class="card"><div class="lbl">Sisa kekurangan target</div><div class="big c-warn" id="left"></div><div class="small">Target akhir 182 hari: <b id="target"></b></div></div>
+  <div class="card"><div class="lbl">Sisa kekurangan target</div><div class="big c-warn" id="left"></div><div class="small">Target akhir 162 hari: <b id="target"></b></div></div>
   <div class="card"><div class="lbl">Progres keseluruhan</div><div class="big" id="pct">0%</div><div class="bar"><i id="fill"></i></div><div class="small" id="fullDays"></div></div>
 </div>
 
 <div class="card">
   <div class="row">
-    <div><h2>Rekap Setoran Per Anggota</h2><div class="small">Target masing-masing: 182 hari x Rp10.000 = <b>Rp1.820.000</b></div></div>
+    <div><h2>Rekap Setoran Per Anggota</h2><div class="small">Target masing-masing: 162 hari x Rp10.000 = <b>Rp1.820.000</b></div></div>
     <button class="pri" id="bulkBtn">+ Input Bayar Banyak Hari</button>
   </div>
   <div id="bulk">
     <b>Input bayar banyak hari</b>
     <div class="chips" id="chips"></div>
     <div class="row" style="justify-content:flex-start">
-      <label class="small">Dari hari <input type="number" id="bFrom" min="1" max="182" value="1" style="width:80px"></label>
-      <label class="small">Sampai hari <input type="number" id="bTo" min="1" max="182" value="7" style="width:80px"></label>
+      <label class="small">Dari hari <input type="number" id="bFrom" min="1" max="162" value="1" style="width:80px"></label>
+      <label class="small">Sampai hari <input type="number" id="bTo" min="1" max="162" value="7" style="width:80px"></label>
       <button class="pri" id="bOn">Tandai lunas</button>
       <button id="bOff">Hapus centang</button>
       <button id="bClose">Tutup</button>
@@ -110,7 +110,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 </main>
 
 <script>
-const N=182,PRICE=10000,P=["Azza","Alif","Satria","Rafid","Al Falah","Ikmal"];
+const N=162,PRICE=10000,P=["Azza","Alif","Satria","Rafid","Al Falah","Ikmal"];
 const COL=[["#4f46e5","#eef0ff"],["#0f9d58","#e6f6ee"],["#0284c7","#e0f2fe"],["#d97706","#fef3c7"],["#9333ea","#f3e8ff"],["#d92d20","#fee4e2"]];
 const KEY="uang-kas-v2",$=id=>document.getElementById(id);
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
@@ -207,7 +207,7 @@ function refresh(){
   if($("start").value!==S.start)$("start").value=S.start;
   let t="";
   if(S.start){const i=Math.floor((new Date(new Date().toDateString())-new Date(S.start+"T00:00:00"))/864e5);
-    t=i<0?"Belum dimulai.":i<N?"Hari ini adalah hari ke-"+(i+1)+".":"Periode 182 hari sudah selesai.";}
+    t=i<0?"Belum dimulai.":i<N?"Hari ini adalah hari ke-"+(i+1)+".":"Periode 162 hari sudah selesai.";}
   $("todayinfo").textContent=t;
   renderExp();
 }
@@ -218,7 +218,7 @@ $("bClose").addEventListener("click",()=>$("bulk").classList.remove("on"));
 function bulk(v){
   const names=[...document.querySelectorAll(".bc:checked")].map(c=>c.value);
   let a=parseInt($("bFrom").value),b=parseInt($("bTo").value);
-  if(!names.length||!(a>=1)||!(b>=1)||a>N||b>N||a>b){$("bMsg").textContent="Pilih anggota dan isi rentang hari 1 sampai 182 dengan benar.";return;}
+  if(!names.length||!(a>=1)||!(b>=1)||a>N||b>N||a>b){$("bMsg").textContent="Pilih anggota dan isi rentang hari 1 sampai 162 dengan benar.";return;}
   names.forEach(n=>{for(let d=a-1;d<b;d++)setCell(n,d,v);});
   syncChecks();refresh();save();
   $("bMsg").textContent=(v?"Ditandai lunas: ":"Centang dihapus: ")+names.join(", ")+", hari "+a+" sampai "+b+".";
